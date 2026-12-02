@@ -1,11 +1,21 @@
 import { TFile, TFolder } from "obsidian";
 import { t } from "@/i18n";
 import SvgUtil from "@/utils/svgutil";
-import { createElement, createEmptyState, createNotesList, createTabContainer } from "./shared";
+import { createElement, createEmptyState, createGroupTitleRow, createNotesList, createTabContainer } from "./shared";
 import { PinnedItem, StartPageContext, StartPageSkin, TabSpec } from "./types";
 
 // VaultCAV skin (Nora's start page): only tabs and lists.
 // No header, search, "new note" chips, stats, previews, meta rows, footer, closable tabs or item menus.
+// Tab "Fixate": read live from a note Claude writes (settings.cavPinnedNotePath):
+//   ## <group title>
+//   - [[link]] — short comment
+// Lines that are not headings or list items with a [[link]] are ignored. The view re-renders on every vault change.
+
+type FixateEntry =
+	| { kind: "group"; label: string }
+	| { kind: "item"; file: TFile | null; label: string; comment: string };
+
+const LINK = /\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/;
 
 // Internal file code at the end of a name, e.g. "Cerere de chemare în judecată _014L02Fa017v2s".
 const CODE_SUFFIX = /\s_\d{3}[A-Za-z0-9]*$/;
@@ -34,12 +44,13 @@ export default class CavSkin implements StartPageSkin {
 	readonly style = "cav" as const;
 
 	async render(ctx: StartPageContext): Promise<void> {
+		const fixate = await this.readFixate(ctx);
 		const mainContent = createElement("main", "main-content density-comfortable");
 		const grid = createElement("div", "content-grid single-section");
 
 		const tabContainer = createTabContainer(ctx, this.buildTabs(ctx), {
 			renderPanel: (tab) =>
-				createNotesList(ctx, tab.notes, {
+				tab.id === "fixate" ? this.renderFixate(ctx, fixate) : createNotesList(ctx, tab.notes, {
 					isPinned: false,
 					emptyState: createEmptyState(t("cav_empty")),
 					renderNote: (note) => this.createItem(ctx, note),
@@ -54,7 +65,7 @@ export default class CavSkin implements StartPageSkin {
 
 	private buildTabs(ctx: StartPageContext): TabSpec[] {
 		const tabs: TabSpec[] = [
-			{ id: "pinned", label: t("cav_tab_now"), notes: ctx.pinnedNotes || [], closable: false },
+			{ id: "fixate", label: t("cav_tab_pinned"), notes: [], closable: false },
 		];
 		for (const item of ctx.tabFolderItems || []) {
 			tabs.push({
@@ -68,7 +79,66 @@ export default class CavSkin implements StartPageSkin {
 		return tabs;
 	}
 
-	private createItem(ctx: StartPageContext, item: PinnedItem | null): HTMLElement | null {
+	private async readFixate(ctx: StartPageContext): Promise<FixateEntry[]> {
+		const note = ctx.app.vault.getAbstractFileByPath(ctx.settings.cavPinnedNotePath);
+		if (!(note instanceof TFile)) {
+			return [];
+		}
+		let text = await ctx.app.vault.cachedRead(note);
+		if (text.startsWith("---")) {
+			const end = text.indexOf("\n---", 3);
+			if (end !== -1) {
+				text = text.slice(text.indexOf("\n", end + 1) + 1);
+			}
+		}
+		const entries: FixateEntry[] = [];
+		for (const line of text.split(/\r?\n/)) {
+			const heading = /^#{1,6}\s+(.+?)\s*$/.exec(line);
+			if (heading) {
+				entries.push({ kind: "group", label: heading[1] });
+				continue;
+			}
+			const bullet = /^\s*[-*+]\s+(.*)$/.exec(line);
+			const link = bullet ? LINK.exec(bullet[1]) : null;
+			if (!bullet || !link) {
+				continue;
+			}
+			const file = ctx.app.metadataCache.getFirstLinkpathDest(link[1].trim(), note.path);
+			const comment = bullet[1].slice(link.index + link[0].length).replace(/^[\s—–:-]+/, "").trim();
+			const label = file ? cavDisplayTitle(ctx, file) : (link[2] || link[1]).trim().replace(CODE_SUFFIX, "");
+			entries.push({ kind: "item", file, label, comment });
+		}
+		// Drop group titles with no items under them.
+		return entries.filter((e, i) => e.kind === "item" || entries[i + 1]?.kind === "item");
+	}
+
+	private renderFixate(ctx: StartPageContext, entries: FixateEntry[]): HTMLElement {
+		const list = createElement("div", "notes-list");
+		if (!entries.some((e) => e.kind === "item")) {
+			list.appendChild(createEmptyState(t("cav_pinned_empty")));
+			return list;
+		}
+		for (const entry of entries) {
+			if (entry.kind === "group") {
+				list.appendChild(createGroupTitleRow(entry.label));
+			} else if (entry.file) {
+				const el = this.createItem(ctx, entry.file, entry.comment, entry.label);
+				if (el) list.appendChild(el);
+			} else {
+				// Broken link: shown greyed out and inactive, so Claude's mistake is visible but harmless.
+				const el = createElement("div", "note-item is-missing");
+				const main = createElement("div", "note-main");
+				const row = createElement("div", "note-title-row");
+				row.appendChild(createElement("div", "note-title", `${entry.label} ${t("cav_missing")}`));
+				main.appendChild(row);
+				el.appendChild(main);
+				list.appendChild(el);
+			}
+		}
+		return list;
+	}
+
+	private createItem(ctx: StartPageContext, item: PinnedItem | null, comment = "", label = ""): HTMLElement | null {
 		if (!item) {
 			return null;
 		}
@@ -83,13 +153,16 @@ export default class CavSkin implements StartPageSkin {
 			icon.appendChild(isFolder ? SvgUtil.createFolderIcon() : SvgUtil.createFileIcon(item.extension));
 			titleRow.appendChild(icon);
 		}
-		const title = cavDisplayTitle(ctx, item);
+		const title = label || cavDisplayTitle(ctx, item);
 		const titleEl = createElement("div", "note-title", title);
 		titleEl.setAttribute("title", title);
 		titleRow.appendChild(titleEl);
 
 		const main = createElement("div", "note-main");
 		main.appendChild(titleRow);
+		if (comment) {
+			main.appendChild(createElement("div", "note-preview cav-comment", comment));
+		}
 		noteItem.appendChild(main);
 
 		this.bind(ctx, noteItem, item);

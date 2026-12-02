@@ -96,6 +96,8 @@ export interface StartPageSettings {
 		newNoteTitleTemplate: string;
 		newNoteFolderPath: string;
 		newNoteConflict: "duplicate" | "open";
+		// CAV skin: note whose list Claude writes for the "Fixate" tab (links, comments, ## groups).
+		cavPinnedNotePath: string;
 	}
 
 export const DEFAULT_SETTINGS: StartPageSettings = {
@@ -136,4 +138,5 @@ export const DEFAULT_SETTINGS: StartPageSettings = {
 		newNoteTitleTemplate: "Untitled",
 		newNoteFolderPath: "",
 		newNoteConflict: "duplicate",
+		cavPinnedNotePath: "Matthy/(System/(home/Fixate.md",
 	};

@@ -4,6 +4,8 @@
     "open_start_page": "Deschide pagina de start",
     "open_start_page_new_tab": "Deschide pagina de start într-un tab nou",
     "open_in_new_tab": "Deschide într-un tab nou",
-    "cav_tab_now": "Acum",
-    "cav_empty": "Nimic aici încă."
+    "cav_empty": "Nimic aici încă.",
+    "cav_tab_pinned": "Fixate",
+    "cav_pinned_empty": "Nimic fixat acum.",
+    "cav_missing": "(negăsit)"
 }

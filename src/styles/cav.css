@@ -26,3 +26,18 @@
 .start-page-container.sp-style-cav .notes-list-empty {
 	font-size: var(--font-ui-medium);
 }
+
+.start-page-container.sp-style-cav .cav-comment {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+}
+
+.start-page-container.sp-style-cav .note-item.is-missing {
+	cursor: default;
+	opacity: 0.5;
+}
+
+.start-page-container.sp-style-cav .notes-group-title {
+	font-size: var(--font-ui-small);
+	padding-top: 14px;
+}
