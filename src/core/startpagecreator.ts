@@ -10,6 +10,7 @@ import PinnedNotesModal from "@/views/pinnednotesmodal";
 import TodayEditedModal from "@/views/todayeditedmodal";
 import CompactSkin from "./skins/compactskin";
 import ClassicSkin from "./skins/classicskin";
+import CavSkin from "./skins/cavskin";
 import { bindNoteItem } from "./skins/shared";
 import {
 	NoteBindingOptions,
@@ -84,9 +85,13 @@ export default class StartPageCreator {
 		// 容器跨重渲染复用，切换风格时必须清掉旧变体类，否则两套规则同时生效
 		this.container.removeClass("sp-style-compact");
 		this.container.removeClass("sp-style-classic");
-		this.container.addClass(`sp-style-${this.plugin.settings.uiStyle}`);
+		this.container.removeClass("sp-style-cav");
+		const uiStyle = this.plugin.settings.uiStyle;
+		this.container.addClass(`sp-style-${uiStyle}`);
+		// The CAV skin reuses the compact skin's tab and list styles.
+		if (uiStyle === "cav") this.container.addClass("sp-style-compact");
 
-		this.skin = this.plugin.settings.uiStyle === "classic" ? new ClassicSkin() : new CompactSkin();
+		this.skin = uiStyle === "classic" ? new ClassicSkin() : uiStyle === "cav" ? new CavSkin() : new CompactSkin();
 		await this.skin.render(this.createContext());
 
 		this.setupKeyListener();
@@ -348,6 +353,11 @@ export default class StartPageCreator {
 			}
 
 			if (e.key.length !== 1) {
+				return;
+			}
+
+			// CAV skin: no search on the start page (Nora searches through Claude).
+			if (this.plugin.settings.uiStyle === "cav") {
 				return;
 			}
 

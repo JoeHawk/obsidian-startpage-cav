@@ -234,5 +234,7 @@
     "new_note_conflict_desc": "Behavior when the generated title matches an existing note",
     "new_note_conflict_duplicate": "Create a new note with a number suffix",
     "new_note_conflict_open": "Open the existing note",
-    "new_note_invalid_folder": "Cannot create note: the target folder path is invalid or points to a file."
-  }
+    "new_note_invalid_folder": "Cannot create note: the target folder path is invalid or points to a file.",
+    "cav_tab_now": "Now",
+    "cav_empty": "Nothing here yet."
+}

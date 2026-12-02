@@ -1,11 +1,14 @@
 import en from "../locales/en.json";
 import zh from "../locales/zh.json";
+import ro from "../locales/ro.json";
 
 type LocaleStrings = typeof en;
 
 const languages: Record<string, LocaleStrings> = {
   en,
-  zh
+  zh: { ...en, ...zh },
+  // Romanian: only the strings Nora sees; the rest falls back to English.
+  ro: { ...en, ...ro },
 };
 
 let currentStrings = en;

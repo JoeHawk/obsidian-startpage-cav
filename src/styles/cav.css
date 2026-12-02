@@ -1,0 +1,28 @@
+/* VaultCAV skin: reuses the compact skin's tab and list styles (container also has .sp-style-compact). */
+.start-page-container.sp-style-cav {
+	max-width: 1000px;
+}
+
+.start-page-container.sp-style-cav .tab-item {
+	font-size: var(--font-ui-medium);
+	padding: 6px 14px;
+}
+
+.start-page-container.sp-style-cav .note-item {
+	padding: 10px 14px;
+}
+
+.start-page-container.sp-style-cav .note-title {
+	font-size: var(--font-text-size);
+	font-weight: 500;
+	white-space: normal;
+}
+
+.start-page-container.sp-style-cav .note-kind-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.start-page-container.sp-style-cav .notes-list-empty {
+	font-size: var(--font-ui-medium);
+}

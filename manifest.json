@@ -1,10 +1,10 @@
 {
-	"id": "start-page",
-	"name": "Startpage",
-	"version": "0.7.2",
+	"id": "startpage-cav",
+	"name": "Pagina de start CAV",
+	"version": "0.7.2-cav.1",
 	"minAppVersion": "1.8.0",
-	"description": "Automatically opens a customized homepage upon startup, displaying pinned and recent notes.",
-	"author": "kuzzh",
-	"authorUrl": "https://github.com/kuzzh",
-	"isDesktopOnly": false
+	"description": "VaultCAV fork of kuzzh/obsidian-startpage: Nora's start page.",
+	"author": "kuzzh (fork: JoeHawk)",
+	"authorUrl": "https://github.com/JoeHawk/obsidian-startpage-cav",
+	"isDesktopOnly": true
 }

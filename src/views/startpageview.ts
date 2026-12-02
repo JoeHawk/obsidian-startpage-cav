@@ -5,7 +5,7 @@ import StartPageCreator from "@/core/startpagecreator";
 import { PinnedItem } from "@/core/skins/types";
 import { MyUtil } from "@/utils/myutil";
 
-export const VIEW_TYPE_START_PAGE = "start-page-view";
+export const VIEW_TYPE_START_PAGE = "startpage-cav-view";
 
 // 外层容器 overflow:hidden 不滚动，实际滚动的是内部 .notes-list；
 // scroll 事件不冒泡，需以 key 标识滚动区域才能在重渲染后恢复到正确位置
@@ -329,7 +329,7 @@ export class StartPageView extends ItemView {
 	}
 
 	showTitleNavigationBar(show: boolean) {
-		const viewHeader = this.containerEl.querySelector('.workspace-leaf-content[data-type="start-page-view"] .view-header');
+		const viewHeader = this.containerEl.querySelector(`.workspace-leaf-content[data-type="${VIEW_TYPE_START_PAGE}"] .view-header`);
 		if (viewHeader) {
 			(viewHeader as HTMLElement).style.display = show ? "" : "none";
 		}
