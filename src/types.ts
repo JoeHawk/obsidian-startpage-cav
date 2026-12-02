@@ -98,6 +98,8 @@ export interface StartPageSettings {
 		newNoteConflict: "duplicate" | "open";
 		// CAV skin: note whose list Claude writes for the "Fixate" tab (links, comments, ## groups).
 		cavPinnedNotePath: string;
+		// CAV skin: tab folder → "clienti" | "dosare" | "documente" (unlisted → "documente").
+		cavTabModes: Record<string, string>;
 	}
 
 export const DEFAULT_SETTINGS: StartPageSettings = {
@@ -139,4 +141,11 @@ export const DEFAULT_SETTINGS: StartPageSettings = {
 		newNoteFolderPath: "",
 		newNoteConflict: "duplicate",
 		cavPinnedNotePath: "Matthy/(System/(home/Fixate.md",
+		cavTabModes: {
+			"Clienți": "clienti",
+			"Dosare": "dosare",
+			"Consultanță": "dosare",
+			"Tipizate": "documente",
+			"Research": "documente",
+		},
 	};

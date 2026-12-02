@@ -238,5 +238,10 @@
     "cav_empty": "Nothing here yet.",
     "cav_tab_pinned": "Pinned",
     "cav_pinned_empty": "Nothing pinned right now.",
-    "cav_missing": "(not found)"
+    "cav_missing": "(not found)",
+    "cav_group_active": "Active",
+    "cav_group_closed": "Closed",
+    "cav_termen": "Hearing {0}",
+    "cav_one_active": "1 active case",
+    "cav_n_active": "{0} active cases"
 }

@@ -1,7 +1,7 @@
 {
 	"id": "startpage-cav",
 	"name": "Pagina de start CAV",
-	"version": "0.7.2-cav.2",
+	"version": "0.7.2-cav.3",
 	"minAppVersion": "1.8.0",
 	"description": "VaultCAV fork of kuzzh/obsidian-startpage: Nora's start page.",
 	"author": "kuzzh (fork: JoeHawk)",
