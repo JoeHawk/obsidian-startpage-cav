@@ -235,6 +235,11 @@
     "new_note_conflict_duplicate": "Create a new note with a number suffix",
     "new_note_conflict_open": "Open the existing note",
     "new_note_invalid_folder": "Cannot create note: the target folder path is invalid or points to a file.",
+    "cav_sub_all": "All",
+    "cav_edit": "Edit",
+    "cav_use": "Use",
+    "cav_used": "Copy saved in De integrat: {0}",
+    "cav_use_failed": "Could not make the copy: {0}",
     "cav_empty": "Nothing here yet.",
     "cav_tab_pinned": "Pinned",
     "cav_pinned_empty": "Nothing pinned right now.",
@@ -243,5 +248,11 @@
     "cav_group_closed": "Closed",
     "cav_termen": "Hearing {0}",
     "cav_one_active": "1 active case",
-    "cav_n_active": "{0} active cases"
+    "cav_n_active": "{0} active cases",
+    "cav_kind_legislatie": "Legislation",
+    "cav_kind_jurisprudenta": "Case law",
+    "cav_kind_doctrina": "Doctrine",
+    "cav_kind_ghid": "Guide",
+    "cav_last_year": "Last year",
+    "cav_empty_year": "Nothing active in the last year."
 }

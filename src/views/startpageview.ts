@@ -113,6 +113,7 @@ export class StartPageView extends ItemView {
 		this.registerEvent(this.app.vault.on("create", () => this.handleVaultEvent()));
 		this.registerEvent(this.app.vault.on("delete", () => this.handleVaultEvent()));
 		this.registerEvent(this.app.vault.on("rename", () => this.handleVaultEvent()));
+		this.registerEvent(this.app.metadataCache.on("changed", () => this.handleVaultEvent()));
 
 		this.registerDomEvent(this.containerEl, "contextmenu", (evt: MouseEvent) => {
 			const menu = new Menu();

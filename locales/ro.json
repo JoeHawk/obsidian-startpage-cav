@@ -4,6 +4,11 @@
     "open_start_page": "Deschide pagina de start",
     "open_start_page_new_tab": "Deschide pagina de start într-un tab nou",
     "open_in_new_tab": "Deschide într-un tab nou",
+    "cav_sub_all": "Toate",
+    "cav_edit": "Modifică",
+    "cav_use": "Folosește",
+    "cav_used": "Copia e în „De integrat”: {0}",
+    "cav_use_failed": "Nu am putut face copia: {0}",
     "cav_empty": "Nimic aici încă.",
     "cav_tab_pinned": "Fixate",
     "cav_pinned_empty": "Nimic fixat acum.",
@@ -12,5 +17,11 @@
     "cav_group_closed": "Închise",
     "cav_termen": "Termen {0}",
     "cav_one_active": "1 dosar activ",
-    "cav_n_active": "{0} dosare active"
+    "cav_n_active": "{0} dosare active",
+    "cav_kind_legislatie": "Legislație",
+    "cav_kind_jurisprudenta": "Jurisprudență",
+    "cav_kind_doctrina": "Doctrină",
+    "cav_kind_ghid": "Ghid",
+    "cav_last_year": "Ultimul an",
+    "cav_empty_year": "Nimic activ în ultimul an."
 }

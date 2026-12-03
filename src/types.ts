@@ -98,8 +98,18 @@ export interface StartPageSettings {
 		newNoteConflict: "duplicate" | "open";
 		// CAV skin: note whose list Claude writes for the "Fixate" tab (links, comments, ## groups).
 		cavPinnedNotePath: string;
-		// CAV skin: tab folder → "clienti" | "dosare" | "documente" (unlisted → "documente").
+		// CAV skin: optional override, tab folder → "clienti" | "dosare" | "documente" | "tipizate" | "research"
+		// (merged over the defaults per folder).
+		// Unlisted folders get their mode from their notes (fel: client → clienti, fel: dosar → dosare).
 		cavTabModes: Record<string, string>;
+		// CAV skin: root folders never shown as tabs. Every other root folder with files becomes a tab;
+		// tabFolderPaths only gives the order (and keeps those tabs even when empty).
+		cavHiddenFolders: string[];
+		// CAV skin, mode "tipizate": first-page pictures (<file name>.png) and the folder that gets the copies.
+		cavTemplateThumbs: string;
+		cavInboxFolder: string;
+		// CAV skin: switch „Ultimul an” (only last-365-days clients, dosare, consultanțe), remembered.
+		cavLastYear: boolean;
 	}
 
 export const DEFAULT_SETTINGS: StartPageSettings = {
@@ -141,11 +151,9 @@ export const DEFAULT_SETTINGS: StartPageSettings = {
 		newNoteFolderPath: "",
 		newNoteConflict: "duplicate",
 		cavPinnedNotePath: "Matthy/(System/(home/Fixate.md",
-		cavTabModes: {
-			"Clienți": "clienti",
-			"Dosare": "dosare",
-			"Consultanță": "dosare",
-			"Tipizate": "documente",
-			"Research": "documente",
-		},
+		cavTabModes: { "Tipizate": "tipizate", "Research": "research" },
+		cavHiddenFolders: ["Matthy", "Personale", "Livrate", "De integrat"],
+		cavTemplateThumbs: "Matthy/(System/(attachments/tipizate",
+		cavInboxFolder: "De integrat",
+		cavLastYear: true,
 	};
